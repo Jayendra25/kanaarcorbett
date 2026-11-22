@@ -570,6 +570,7 @@ html {
   transform: translateY(-50%) translateX(0);
 }
 
+<<<<<<< HEAD
 @media (min-width: 1025px) {
   /* Reserve the rail's corner in the hero foot so the location line stays legible. */
   .immersive-hero__foot {
@@ -584,6 +585,8 @@ html {
   }
 }
 
+=======
+>>>>>>> b51a999f3d94cb206c8e20df0ab848cc71a240a5
 @media (max-width: 720px) {
   .contact-rail__link {
     width: 42px;
@@ -606,6 +609,7 @@ html {
     animation: none;
     opacity: 1;
   }
+<<<<<<< HEAD
 }
 
 /* ==========================================================================
@@ -1062,4 +1066,6 @@ html {
     left: 25%;
     transform: none;
   }
+=======
+>>>>>>> b51a999f3d94cb206c8e20df0ab848cc71a240a5
 }
