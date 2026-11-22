@@ -154,15 +154,13 @@ html {
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background: linear-gradient(
-      180deg,
-      rgba(12, 10, 8, 0.72) 0%,
-      rgba(12, 10, 8, 0.46) 26%,
-      rgba(12, 10, 8, 0.34) 46%,
-      rgba(12, 10, 8, 0.42) 64%,
-      rgba(12, 10, 8, 0.7) 82%,
-      rgba(12, 10, 8, 0.86) 100%
-    );
+    background: linear-gradient(180deg,
+        rgba(12, 10, 8, 0.72) 0%,
+        rgba(12, 10, 8, 0.46) 26%,
+        rgba(12, 10, 8, 0.34) 46%,
+        rgba(12, 10, 8, 0.42) 64%,
+        rgba(12, 10, 8, 0.7) 82%,
+        rgba(12, 10, 8, 0.86) 100%);
   }
 
   /* The fixed header sits over the twilight photograph until scrolled. */
@@ -417,6 +415,7 @@ html {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .hero-scroll__photo,
   .hero-scroll__world,
   .hero-scroll__portal-glow,
@@ -479,6 +478,7 @@ html {
     opacity: 0;
     transform: translateX(18px);
   }
+
   to {
     opacity: 1;
     transform: translateX(0);
@@ -519,9 +519,17 @@ html {
 }
 
 /* Stagger: Phone → WhatsApp → Instagram */
-.contact-rail__link:nth-child(1) { animation-delay: 0.3s; }
-.contact-rail__link:nth-child(2) { animation-delay: 0.45s; }
-.contact-rail__link:nth-child(3) { animation-delay: 0.6s; }
+.contact-rail__link:nth-child(1) {
+  animation-delay: 0.3s;
+}
+
+.contact-rail__link:nth-child(2) {
+  animation-delay: 0.45s;
+}
+
+.contact-rail__link:nth-child(3) {
+  animation-delay: 0.6s;
+}
 
 .contact-rail__link svg {
   width: 20px;
@@ -570,8 +578,9 @@ html {
   transform: translateY(-50%) translateX(0);
 }
 
-<<<<<<< HEAD
+
 @media (min-width: 1025px) {
+
   /* Reserve the rail's corner in the hero foot so the location line stays legible. */
   .immersive-hero__foot {
     right: calc(var(--gutter) + 64px);
@@ -579,14 +588,13 @@ html {
 }
 
 @media (min-width: 721px) {
+
   /* Keep the fixed rail clear of the footer's "Back to top" control. */
   .footer__bottom {
     padding-right: 84px;
   }
 }
 
-=======
->>>>>>> b51a999f3d94cb206c8e20df0ab848cc71a240a5
 @media (max-width: 720px) {
   .contact-rail__link {
     width: 42px;
@@ -609,7 +617,6 @@ html {
     animation: none;
     opacity: 1;
   }
-<<<<<<< HEAD
 }
 
 /* ==========================================================================
@@ -622,24 +629,43 @@ html {
 
 /* Car drives right → left with a subtle floating bob */
 @keyframes pickup-car-drive {
-  0%   { transform: translateX(110%); }
-  100% { transform: translateX(-130%); }
+  0% {
+    transform: translateX(110%);
+  }
+
+  100% {
+    transform: translateX(-130%);
+  }
 }
 
 @keyframes pickup-car-bob {
-  0%, 100% { transform: translateY(0); }
-  50%       { transform: translateY(-3px); }
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-3px);
+  }
 }
 
 /* Spinning wheels */
 @keyframes pickup-wheel-spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* Road dashes scroll left */
 @keyframes pickup-dashes-scroll {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 /* Entrance: fade + slide up */
@@ -648,6 +674,7 @@ html {
     opacity: 0;
     transform: translateY(28px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -656,27 +683,55 @@ html {
 
 /* Radius pulse rings */
 @keyframes pickup-ring-pulse {
-  0%   { transform: scale(1); opacity: 0.7; }
-  70%  { transform: scale(2.6); opacity: 0; }
-  100% { transform: scale(2.6); opacity: 0; }
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+
+  70% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
 }
 
 /* Trees scroll past (parallax feel) */
 @keyframes pickup-trees-scroll {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-40%); }
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-40%);
+  }
 }
 
 /* Headlight beam flicker */
 @keyframes pickup-beam-pulse {
-  0%, 100% { opacity: 0.55; }
-  50%       { opacity: 0.75; }
+
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+
+  50% {
+    opacity: 0.75;
+  }
 }
 
 /* Badge entrance shimmer */
 @keyframes pickup-badge-shimmer {
-  0%   { background-position: -200% center; }
-  100% { background-position: 200% center; }
+  0% {
+    background-position: -200% center;
+  }
+
+  100% {
+    background-position: 200% center;
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -715,11 +770,25 @@ html {
   animation: pickup-reveal-up 0.72s var(--ease-out) both;
 }
 
-[data-visible] .pickup-drop__badge   { animation-delay: 0.05s; }
-[data-visible] .pickup-drop__heading { animation-delay: 0.14s; }
-[data-visible] .pickup-drop__desc    { animation-delay: 0.24s; }
-[data-visible] .pickup-drop__radius  { animation-delay: 0.34s; }
-[data-visible] .pickup-drop__cta     { animation-delay: 0.44s; }
+[data-visible] .pickup-drop__badge {
+  animation-delay: 0.05s;
+}
+
+[data-visible] .pickup-drop__heading {
+  animation-delay: 0.14s;
+}
+
+[data-visible] .pickup-drop__desc {
+  animation-delay: 0.24s;
+}
+
+[data-visible] .pickup-drop__radius {
+  animation-delay: 0.34s;
+}
+
+[data-visible] .pickup-drop__cta {
+  animation-delay: 0.44s;
+}
 
 .pickup-drop__badge,
 .pickup-drop__heading,
@@ -738,12 +807,10 @@ html {
   padding: 0.3rem 0.8rem;
   border: 1px solid rgba(185, 154, 103, 0.45);
   border-radius: 2px;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(185, 154, 103, 0.08) 50%,
-    transparent 100%
-  );
+  background: linear-gradient(90deg,
+      transparent 0%,
+      rgba(185, 154, 103, 0.08) 50%,
+      transparent 100%);
   background-size: 200% auto;
   animation: pickup-badge-shimmer 3.5s linear infinite, pickup-reveal-up 0.72s var(--ease-out) 0.05s both;
 }
@@ -809,9 +876,17 @@ html {
   animation: pickup-ring-pulse 2.6s var(--ease-out) infinite;
 }
 
-.pickup-drop__ring--1 { animation-delay: 0s; }
-.pickup-drop__ring--2 { animation-delay: 0.65s; }
-.pickup-drop__ring--3 { animation-delay: 1.3s; }
+.pickup-drop__ring--1 {
+  animation-delay: 0s;
+}
+
+.pickup-drop__ring--2 {
+  animation-delay: 0.65s;
+}
+
+.pickup-drop__ring--3 {
+  animation-delay: 1.3s;
+}
 
 .pickup-drop__radius-label {
   display: flex;
@@ -866,14 +941,12 @@ html {
   height: 220px;
   overflow: hidden;
   border-radius: 4px;
-  background: linear-gradient(
-    180deg,
-    var(--beige) 0%,
-    var(--beige) 54%,
-    #3d3830 54%,
-    #3d3830 78%,
-    var(--beige) 78%
-  );
+  background: linear-gradient(180deg,
+      var(--beige) 0%,
+      var(--beige) 54%,
+      #3d3830 54%,
+      #3d3830 78%,
+      var(--beige) 78%);
 }
 
 /* Road tarmac */
@@ -890,7 +963,8 @@ html {
 .pickup-drop__road-dashes {
   position: absolute;
   left: 0;
-  top: calc(54% + 11.5%);  /* vertically centred in the road */
+  top: calc(54% + 11.5%);
+  /* vertically centred in the road */
   display: flex;
   gap: 18px;
   width: 200%;
@@ -909,7 +983,8 @@ html {
 /* Car wrapper — drives across the road */
 .pickup-drop__car-wrap {
   position: absolute;
-  bottom: calc(100% - 78%);  /* sits on road */
+  bottom: calc(100% - 78%);
+  /* sits on road */
   left: 0;
   width: 44%;
   display: flex;
@@ -917,7 +992,7 @@ html {
   align-items: flex-end;
   animation:
     pickup-car-drive 5s linear infinite,
-    pickup-car-bob   0.55s ease-in-out infinite;
+    pickup-car-bob 0.55s ease-in-out infinite;
 }
 
 .pickup-drop__car {
@@ -936,11 +1011,9 @@ html {
   top: 30%;
   width: 52px;
   height: 22px;
-  background: linear-gradient(
-    90deg,
-    rgba(255, 250, 230, 0.75) 0%,
-    transparent 100%
-  );
+  background: linear-gradient(90deg,
+      rgba(255, 250, 230, 0.75) 0%,
+      transparent 100%);
   clip-path: polygon(0 40%, 100% 0%, 100% 100%, 0 60%);
   animation: pickup-beam-pulse 0.9s ease-in-out infinite;
 }
@@ -965,9 +1038,21 @@ html {
   display: block;
 }
 
-.pickup-drop__tree--1 { width: 28px; height: 60px; }
-.pickup-drop__tree--2 { width: 22px; height: 48px; margin-bottom: 6px; }
-.pickup-drop__tree--3 { width: 32px; height: 68px; }
+.pickup-drop__tree--1 {
+  width: 28px;
+  height: 60px;
+}
+
+.pickup-drop__tree--2 {
+  width: 22px;
+  height: 48px;
+  margin-bottom: 6px;
+}
+
+.pickup-drop__tree--3 {
+  width: 32px;
+  height: 68px;
+}
 
 /* Distance marker post */
 .pickup-drop__marker {
@@ -1011,7 +1096,8 @@ html {
   }
 
   .pickup-drop__scene {
-    order: -1;         /* scene above copy on tablet/mobile */
+    order: -1;
+    /* scene above copy on tablet/mobile */
     max-width: 540px;
     width: 100%;
     margin-inline: auto;
@@ -1031,13 +1117,25 @@ html {
     height: 50px;
   }
 
-  .pickup-drop__tree--1 { width: 20px; height: 44px; }
-  .pickup-drop__tree--2 { width: 16px; height: 36px; }
-  .pickup-drop__tree--3 { width: 24px; height: 50px; }
+  .pickup-drop__tree--1 {
+    width: 20px;
+    height: 44px;
+  }
+
+  .pickup-drop__tree--2 {
+    width: 16px;
+    height: 36px;
+  }
+
+  .pickup-drop__tree--3 {
+    width: 24px;
+    height: 50px;
+  }
 }
 
 /* Reduced-motion — freeze animations, keep content visible */
 @media (prefers-reduced-motion: reduce) {
+
   .pickup-drop__car-wrap,
   .pickup-drop__road-dashes,
   .pickup-drop__trees,
@@ -1066,6 +1164,4 @@ html {
     left: 25%;
     transform: none;
   }
-=======
->>>>>>> b51a999f3d94cb206c8e20df0ab848cc71a240a5
 }

@@ -366,7 +366,7 @@ export function Contact() {
             </div>
             <iframe
               title="Hotel Kanaar Corbett location in Peerumadara, Ramnagar"
-              src="https://www.google.com/maps?q=Peerumadara,+Uttarakhand+244715,+India&ll=29.3377768,79.0581322&z=14&output=embed"
+              src="https://www.google.com/maps?q=Hotel+Kanaar+Corbett,+Peerumadara,+Ramnagar,+Uttarakhand+244715,+India&ll=29.3377768,79.0581322&z=16&output=embed"
               width="100%"
               height="450"
               style={{ border: 0 }}

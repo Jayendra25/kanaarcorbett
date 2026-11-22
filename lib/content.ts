@@ -15,8 +15,7 @@ export const CONTACT = {
   name: "Hotel Kanaar Corbett",
   strapline: "A unit of The Corbett Ramdutt",
   address: "Jim Corbett, Peerumadara, Ramnagar, Dist. Nainital, Uttarakhand.",
-  mapUrl:
-    "https://www.google.com/maps/dir/?api=1&destination=29.3377768,79.0581322",
+  mapUrl: "https://maps.app.goo.gl/4158qrGxtysCC9zn6",
   phonePrimary: "+91 8954389999",
   phonePrimaryHref: "tel:+918954389999",
   phoneSecondary: "+91 7417747918",
