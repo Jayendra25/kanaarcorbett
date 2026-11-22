@@ -2799,3 +2799,305 @@
     font-size: clamp(1.4rem, 6vw, 1.85rem);
   }
 }
+
+
+/* --------------------------------------------------------------------------
+   Pickup & Drop Service
+   -------------------------------------------------------------------------- */
+
+.pickup {
+  background: var(--ivory);
+  overflow: hidden;
+}
+
+/* Soft ambient glow */
+.pickup::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 55% at 50% 50%, rgba(185, 154, 103, 0.09) 0%, transparent 68%);
+  pointer-events: none;
+}
+
+/* Section head overrides — centre-aligned like Parking */
+.pickup .section-head {
+  max-width: 820px;
+  margin-inline: auto;
+}
+
+.pickup .section-head__aside {
+  align-items: center;
+  text-align: center;
+  padding-bottom: 0;
+}
+
+/* ── Fade-up entry ── */
+.pickup .pickup__route,
+.pickup .pickup__footer {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.75s var(--ease-out), transform 0.75s var(--ease-out);
+}
+
+.pickup--visible .pickup__route {
+  opacity: 1;
+  transform: none;
+}
+
+.pickup--visible .pickup__footer {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.18s;
+}
+
+/* ── Route visual container ── */
+.pickup__route {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  margin-top: clamp(3rem, 6vw, 5rem);
+  max-width: 760px;
+  margin-inline: auto;
+  background: var(--white);
+  border: 1px solid var(--line-strong);
+  border-radius: 20px;
+  padding: clamp(2rem, 4vw, 3rem) clamp(2rem, 5vw, 4rem);
+  box-shadow:
+    0 2px 8px rgba(36, 33, 29, 0.04),
+    0 16px 48px rgba(36, 33, 29, 0.07);
+}
+
+/* ── Location nodes ── */
+.pickup__node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  flex: none;
+  min-width: 120px;
+}
+
+.pickup__node-icon {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  background: var(--ivory);
+  border: 1px solid var(--line-strong);
+  color: var(--gold-ink);
+  transition: background-color 0.4s var(--ease-out), border-color 0.4s var(--ease-out);
+}
+
+.pickup__route:hover .pickup__node-icon {
+  background: rgba(185, 154, 103, 0.08);
+  border-color: rgba(185, 154, 103, 0.5);
+}
+
+.pickup__place-icon {
+  width: 26px;
+  height: 26px;
+}
+
+.pickup__node-name {
+  font-family: var(--serif);
+  font-size: clamp(1rem, 1.3vw, 1.2rem);
+  color: var(--charcoal);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  text-align: center;
+}
+
+.pickup__node-sub {
+  font-family: var(--sans);
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ── Track (road between nodes) ── */
+.pickup__track {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0 1rem;
+  position: relative;
+}
+
+.pickup__track-line {
+  position: relative;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold-pale) 0%, var(--gold) 50%, var(--gold-pale) 100%);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+/* Animated shimmer along the track */
+.pickup__track-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0px,
+    transparent 10px,
+    rgba(255, 255, 255, 0.55) 10px,
+    rgba(255, 255, 255, 0.55) 18px
+  );
+  animation: pickupDash 1.4s linear infinite;
+}
+
+@keyframes pickupDash {
+  from { background-position-x: 0; }
+  to   { background-position-x: 36px; }
+}
+
+/* Animated car bounce */
+.pickup__track-car {
+  color: var(--gold-ink);
+  animation: pickupBounce 2.6s ease-in-out infinite;
+}
+
+@keyframes pickupBounce {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-4px); }
+}
+
+.pickup__car {
+  width: clamp(80px, 14vw, 130px);
+  height: auto;
+  display: block;
+}
+
+/* Distance pill */
+.pickup__track-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.85rem;
+  background: var(--ivory);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-family: var(--sans);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold-ink);
+  white-space: nowrap;
+}
+
+/* ── Footer row ── */
+.pickup__footer {
+  margin-top: clamp(2rem, 4vw, 3rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem 2.5rem;
+  max-width: 760px;
+  margin-inline: auto;
+  padding-top: clamp(1.5rem, 3vw, 2rem);
+  border-top: 1px solid var(--line);
+}
+
+.pickup__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  color: var(--body);
+}
+
+.pickup__tag-dot {
+  display: block;
+  width: 5px;
+  height: 5px;
+  background: var(--gold);
+  transform: rotate(45deg);
+  flex: none;
+}
+
+.pickup__terms {
+  width: 100%;
+  text-align: center;
+  font-family: var(--sans);
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin-top: 0.5rem;
+}
+
+/* ── Responsive ── */
+@media (max-width: 720px) {
+  .pickup__route {
+    flex-direction: column;
+    padding: 2rem 1.5rem;
+    gap: 2rem;
+    border-radius: 16px;
+  }
+
+  .pickup__track {
+    width: 100%;
+    padding: 0;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .pickup__track-line {
+    width: 100%;
+    height: 2px;
+    order: -1;
+  }
+
+  .pickup__track-car {
+    order: 0;
+  }
+
+  .pickup__track-pill {
+    order: 1;
+  }
+
+  .pickup__node {
+    min-width: unset;
+  }
+
+  .pickup__node-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+  }
+
+  .pickup__place-icon {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+@media (max-width: 460px) {
+  .pickup__route {
+    padding: 1.75rem 1.25rem;
+    gap: 1.5rem;
+  }
+
+  .pickup__track-car {
+    display: none;
+  }
+
+  .pickup__footer {
+    gap: 0.5rem 1.5rem;
+  }
+
+  .pickup__tag {
+    font-size: 0.6875rem;
+  }
+}
