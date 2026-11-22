@@ -518,6 +518,20 @@ html {
   outline-offset: 3px;
 }
 
+@media (min-width: 1025px) {
+  /* Reserve the rail's corner in the hero foot so the location line stays legible. */
+  .immersive-hero__foot {
+    right: calc(var(--gutter) + 64px);
+  }
+}
+
+@media (min-width: 721px) {
+  /* Keep the fixed rail clear of the footer's "Back to top" control. */
+  .footer__bottom {
+    padding-right: 84px;
+  }
+}
+
 @media (max-width: 720px) {
   .contact-rail__link {
     width: 42px;
