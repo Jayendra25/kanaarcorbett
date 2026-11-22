@@ -7,6 +7,7 @@ import { Celebrations } from "@/components/sections/Celebrations";
 import { Corbett } from "@/components/sections/Corbett";
 import { Gallery } from "@/components/sections/Gallery";
 import { Parking } from "@/components/sections/Parking";
+import { PickupDrop } from "@/components/sections/PickupDrop";
 import { Voices } from "@/components/sections/Voices";
 import { Contact } from "@/components/sections/Contact";
 
@@ -22,6 +23,7 @@ export default function HomePage() {
       <Corbett />
       <Gallery />
       <Parking />
+      <PickupDrop />
       <Voices />
       <Contact />
     </>

@@ -474,6 +474,17 @@ html {
    Floating contact rail
    -------------------------------------------------------------------------- */
 
+@keyframes contact-rail-in {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
 .contact-rail {
   position: fixed;
   right: clamp(0.9rem, 2vw, 1.6rem);
@@ -484,6 +495,7 @@ html {
   gap: 0.55rem;
 }
 
+/* Staggered fade-in slide on page load */
 .contact-rail__link {
   display: grid;
   place-items: center;
@@ -494,12 +506,22 @@ html {
   background: var(--charcoal);
   border: 1px solid rgba(216, 198, 167, 0.32);
   box-shadow: 0 10px 26px rgba(36, 33, 29, 0.22);
+  opacity: 0;
+  animation: contact-rail-in 0.55s var(--ease-out) forwards;
   transition:
     transform 0.35s var(--ease-out),
+    box-shadow 0.35s var(--ease-out),
     background-color 0.35s var(--ease-out),
     border-color 0.35s var(--ease-out),
     color 0.35s var(--ease-out);
+  /* Tooltip via title attribute is native; custom tooltip below */
+  position: relative;
 }
+
+/* Stagger: Phone → WhatsApp → Instagram */
+.contact-rail__link:nth-child(1) { animation-delay: 0.3s; }
+.contact-rail__link:nth-child(2) { animation-delay: 0.45s; }
+.contact-rail__link:nth-child(3) { animation-delay: 0.6s; }
 
 .contact-rail__link svg {
   width: 20px;
@@ -507,15 +529,45 @@ html {
 }
 
 .contact-rail__link:hover {
-  transform: translateY(-2px);
+  transform: scale(1.08);
   background: var(--gold);
   border-color: var(--gold);
   color: var(--charcoal);
+  box-shadow: 0 12px 32px rgba(195, 162, 100, 0.38), 0 4px 10px rgba(36, 33, 29, 0.18);
 }
 
 .contact-rail__link:focus-visible {
   outline: 2px solid var(--gold-ink);
   outline-offset: 3px;
+}
+
+/* Custom tooltip shown on hover (left of each button) */
+.contact-rail__link::before {
+  content: attr(title);
+  position: absolute;
+  right: calc(100% + 10px);
+  top: 50%;
+  transform: translateY(-50%) translateX(6px);
+  white-space: nowrap;
+  padding: 0.3rem 0.6rem;
+  border-radius: 6px;
+  background: var(--charcoal);
+  color: var(--gold-pale);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  font-family: var(--sans);
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  border: 1px solid rgba(216, 198, 167, 0.2);
+  transition:
+    opacity 0.25s var(--ease-out),
+    transform 0.25s var(--ease-out);
+}
+
+.contact-rail__link:hover::before {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
 }
 
 @media (min-width: 1025px) {
@@ -541,5 +593,473 @@ html {
   .contact-rail__link svg {
     width: 18px;
     height: 18px;
+  }
+
+  /* Hide tooltip on touch screens — no hover intent */
+  .contact-rail__link::before {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-rail__link {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+/* ==========================================================================
+   Free Pickup & Drop Section
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Keyframe animations
+   -------------------------------------------------------------------------- */
+
+/* Car drives right → left with a subtle floating bob */
+@keyframes pickup-car-drive {
+  0%   { transform: translateX(110%); }
+  100% { transform: translateX(-130%); }
+}
+
+@keyframes pickup-car-bob {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-3px); }
+}
+
+/* Spinning wheels */
+@keyframes pickup-wheel-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Road dashes scroll left */
+@keyframes pickup-dashes-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* Entrance: fade + slide up */
+@keyframes pickup-reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Radius pulse rings */
+@keyframes pickup-ring-pulse {
+  0%   { transform: scale(1); opacity: 0.7; }
+  70%  { transform: scale(2.6); opacity: 0; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+
+/* Trees scroll past (parallax feel) */
+@keyframes pickup-trees-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-40%); }
+}
+
+/* Headlight beam flicker */
+@keyframes pickup-beam-pulse {
+  0%, 100% { opacity: 0.55; }
+  50%       { opacity: 0.75; }
+}
+
+/* Badge entrance shimmer */
+@keyframes pickup-badge-shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+/* --------------------------------------------------------------------------
+   Section layout
+   -------------------------------------------------------------------------- */
+
+.pickup-drop {
+  background: var(--ivory);
+  overflow: hidden;
+}
+
+.pickup-drop__inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(3rem, 6vw, 6rem);
+  align-items: center;
+}
+
+/* --------------------------------------------------------------------------
+   Copy block
+   -------------------------------------------------------------------------- */
+
+.pickup-drop__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+}
+
+/* Invisible before section is in view */
+[data-visible] .pickup-drop__badge,
+[data-visible] .pickup-drop__heading,
+[data-visible] .pickup-drop__desc,
+[data-visible] .pickup-drop__radius,
+[data-visible] .pickup-drop__cta {
+  animation: pickup-reveal-up 0.72s var(--ease-out) both;
+}
+
+[data-visible] .pickup-drop__badge   { animation-delay: 0.05s; }
+[data-visible] .pickup-drop__heading { animation-delay: 0.14s; }
+[data-visible] .pickup-drop__desc    { animation-delay: 0.24s; }
+[data-visible] .pickup-drop__radius  { animation-delay: 0.34s; }
+[data-visible] .pickup-drop__cta     { animation-delay: 0.44s; }
+
+.pickup-drop__badge,
+.pickup-drop__heading,
+.pickup-drop__desc,
+.pickup-drop__radius,
+.pickup-drop__cta {
+  opacity: 0;
+}
+
+/* Badge */
+.pickup-drop__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 1.4rem;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid rgba(185, 154, 103, 0.45);
+  border-radius: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(185, 154, 103, 0.08) 50%,
+    transparent 100%
+  );
+  background-size: 200% auto;
+  animation: pickup-badge-shimmer 3.5s linear infinite, pickup-reveal-up 0.72s var(--ease-out) 0.05s both;
+}
+
+.pickup-drop__badge-text {
+  font-size: 0.5625rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-ink);
+  font-family: var(--sans);
+}
+
+/* Heading */
+.pickup-drop__heading {
+  margin-bottom: 1.5rem;
+}
+
+/* Description */
+.pickup-drop__desc {
+  max-width: 40ch;
+  color: var(--body);
+  font-size: 0.9375rem;
+  line-height: 1.8;
+  margin-bottom: 2.2rem;
+}
+
+/* --------------------------------------------------------------------------
+   5 KM radius indicator
+   -------------------------------------------------------------------------- */
+
+.pickup-drop__radius {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  margin-bottom: 2.2rem;
+}
+
+/* Pulse ring wrapper */
+.pickup-drop__radius-core {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 52px;
+  height: 52px;
+  background: var(--charcoal);
+  border-radius: 50%;
+  color: var(--gold-pale);
+  z-index: 1;
+}
+
+/* Animated rings */
+.pickup-drop__ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold);
+  opacity: 0;
+  animation: pickup-ring-pulse 2.6s var(--ease-out) infinite;
+}
+
+[data-visible] .pickup-drop__ring {
+  animation: pickup-ring-pulse 2.6s var(--ease-out) infinite;
+}
+
+.pickup-drop__ring--1 { animation-delay: 0s; }
+.pickup-drop__ring--2 { animation-delay: 0.65s; }
+.pickup-drop__ring--3 { animation-delay: 1.3s; }
+
+.pickup-drop__radius-label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.pickup-drop__radius-label strong {
+  font-family: var(--serif);
+  font-size: clamp(1.4rem, 2vw, 1.75rem);
+  font-weight: 400;
+  color: var(--gold-ink);
+  letter-spacing: -0.015em;
+  line-height: 1;
+}
+
+.pickup-drop__radius-label span {
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* CTA button */
+.pickup-drop__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+/* --------------------------------------------------------------------------
+   Animated road scene
+   -------------------------------------------------------------------------- */
+
+.pickup-drop__scene {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+}
+
+[data-visible] .pickup-drop__scene {
+  animation: pickup-reveal-up 0.9s var(--ease-out) 0.18s both;
+}
+
+.pickup-drop__scene {
+  opacity: 0;
+}
+
+.pickup-drop__road {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: linear-gradient(
+    180deg,
+    var(--beige) 0%,
+    var(--beige) 54%,
+    #3d3830 54%,
+    #3d3830 78%,
+    var(--beige) 78%
+  );
+}
+
+/* Road tarmac */
+.pickup-drop__road-surface {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 54%;
+  height: 24%;
+  background: #3d3830;
+}
+
+/* Dashed centre line */
+.pickup-drop__road-dashes {
+  position: absolute;
+  left: 0;
+  top: calc(54% + 11.5%);  /* vertically centred in the road */
+  display: flex;
+  gap: 18px;
+  width: 200%;
+  transform: translateX(0);
+  animation: pickup-dashes-scroll 1.4s linear infinite;
+}
+
+.pickup-drop__dash {
+  flex: none;
+  width: 36px;
+  height: 3px;
+  background: rgba(185, 154, 103, 0.65);
+  border-radius: 2px;
+}
+
+/* Car wrapper — drives across the road */
+.pickup-drop__car-wrap {
+  position: absolute;
+  bottom: calc(100% - 78%);  /* sits on road */
+  left: 0;
+  width: 44%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  animation:
+    pickup-car-drive 5s linear infinite,
+    pickup-car-bob   0.55s ease-in-out infinite;
+}
+
+.pickup-drop__car {
+  width: 100%;
+  height: auto;
+  display: block;
+  /* Wheel spin handled via transform-origin on the circles — 
+     For SVG we use a CSS filter trick: very subtle Y-axis tilt */
+  filter: drop-shadow(0 4px 10px rgba(36, 33, 29, 0.3));
+}
+
+/* Headlight beam cone */
+.pickup-drop__beam {
+  position: absolute;
+  right: -32px;
+  top: 30%;
+  width: 52px;
+  height: 22px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 250, 230, 0.75) 0%,
+    transparent 100%
+  );
+  clip-path: polygon(0 40%, 100% 0%, 100% 100%, 0 60%);
+  animation: pickup-beam-pulse 0.9s ease-in-out infinite;
+}
+
+/* Trees */
+.pickup-drop__trees {
+  position: absolute;
+  bottom: 22%;
+  left: 0;
+  right: 0;
+  height: 70px;
+  display: flex;
+  align-items: flex-end;
+  gap: 24px;
+  padding-left: 10px;
+  animation: pickup-trees-scroll 8s linear infinite;
+  pointer-events: none;
+}
+
+.pickup-drop__tree {
+  flex: none;
+  display: block;
+}
+
+.pickup-drop__tree--1 { width: 28px; height: 60px; }
+.pickup-drop__tree--2 { width: 22px; height: 48px; margin-bottom: 6px; }
+.pickup-drop__tree--3 { width: 32px; height: 68px; }
+
+/* Distance marker post */
+.pickup-drop__marker {
+  position: absolute;
+  right: 14%;
+  bottom: 22%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+.pickup-drop__marker-post {
+  width: 3px;
+  height: 32px;
+  background: var(--charcoal-soft);
+  border-radius: 2px;
+}
+
+.pickup-drop__marker-sign {
+  padding: 0.2rem 0.5rem;
+  background: var(--charcoal);
+  color: var(--gold-pale);
+  font-size: 0.5rem;
+  font-family: var(--sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 700;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1024px) {
+  .pickup-drop__inner {
+    grid-template-columns: 1fr;
+    gap: clamp(2rem, 5vw, 3.5rem);
+  }
+
+  .pickup-drop__scene {
+    order: -1;         /* scene above copy on tablet/mobile */
+    max-width: 540px;
+    width: 100%;
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .pickup-drop__road {
+    height: 160px;
+  }
+
+  .pickup-drop__car-wrap {
+    width: 50%;
+  }
+
+  .pickup-drop__trees {
+    height: 50px;
+  }
+
+  .pickup-drop__tree--1 { width: 20px; height: 44px; }
+  .pickup-drop__tree--2 { width: 16px; height: 36px; }
+  .pickup-drop__tree--3 { width: 24px; height: 50px; }
+}
+
+/* Reduced-motion — freeze animations, keep content visible */
+@media (prefers-reduced-motion: reduce) {
+  .pickup-drop__car-wrap,
+  .pickup-drop__road-dashes,
+  .pickup-drop__trees,
+  .pickup-drop__ring,
+  .pickup-drop__beam,
+  .pickup-drop__badge {
+    animation: none !important;
+  }
+
+  .pickup-drop__badge,
+  .pickup-drop__heading,
+  .pickup-drop__desc,
+  .pickup-drop__radius,
+  .pickup-drop__cta,
+  .pickup-drop__scene {
+    opacity: 1 !important;
+    animation: none !important;
+  }
+
+  .pickup-drop__ring {
+    opacity: 0.4;
+  }
+
+  /* Position the car statically in the middle */
+  .pickup-drop__car-wrap {
+    left: 25%;
+    transform: none;
   }
 }
