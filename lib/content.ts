@@ -217,24 +217,74 @@ export const GALLERY: GalleryItem[] = [
   },
 ];
 
+export type CollagePhoto = {
+  src: string;
+  alt: string;
+  label: string;
+  caption: string;
+  objectPosition: string;
+};
+
+export type CombinedGuestTestimonial = {
+  name: string;
+  location: string;
+  countryCode: string;
+  flagEmoji: string;
+  badge: string;
+  sceneNote: string;
+  hotelNote: string;
+  photos: CollagePhoto[];
+};
+
+export const COMBINED_TESTIMONIAL: CombinedGuestTestimonial = {
+  name: "Johannes & Madeleine",
+  location: "Germany",
+  countryCode: "DE",
+  flagEmoji: "🇩🇪",
+  badge: "International Guests",
+  sceneNote:
+    "Welcomed at Hotel Kanaar Corbett during their travels to Jim Corbett National Park, Uttarakhand. A memorable visit shared with our team in Peerumadara, celebrating warm Kumaoni hospitality.",
+  hotelNote: "Photographed at Hotel Kanaar Corbett Reception Lobby · Peerumadara, Ramnagar",
+  photos: [
+    {
+      src: "/testimonials/Bright Hotel Lobby Welcome Scene.png",
+      alt: "Johannes and Madeleine welcomed at Hotel Kanaar Corbett lobby",
+      label: "Lobby Welcome",
+      caption: "Johannes & Madeleine in the reception lobby under the welcoming crest",
+      objectPosition: "50% 32%",
+    },
+    {
+      src: "/testimonials/Kamaar Corbett Lobby Group Portrait.png",
+      alt: "Madeleine, hotel team, and Johannes at Hotel Kanaar Corbett lobby",
+      label: "With Our Team",
+      caption: "Memories shared with the Kanaar Corbett team",
+      objectPosition: "50% 34%",
+    },
+  ],
+};
+
+export const GUEST_SHOWCASE = [
+  {
+    id: "combined",
+    name: COMBINED_TESTIMONIAL.name,
+    location: COMBINED_TESTIMONIAL.location,
+    countryCode: COMBINED_TESTIMONIAL.countryCode,
+    badge: COMBINED_TESTIMONIAL.badge,
+    image: COMBINED_TESTIMONIAL.photos[0].src,
+    alt: COMBINED_TESTIMONIAL.photos[0].alt,
+    imagePosition: COMBINED_TESTIMONIAL.photos[0].objectPosition,
+    sceneNote: COMBINED_TESTIMONIAL.sceneNote,
+    quotePlaceholder: COMBINED_TESTIMONIAL.sceneNote,
+  },
+];
+
 export const TESTIMONIALS = [
   {
-    quote:
-      "Beautiful property and a great place for celebrations. We hosted a family wedding reception in the banquet hall and everything was executed flawlessly.",
-    name: "Vikramaditya Singhania",
-    detail: "Wedding celebration",
-  },
-  {
-    quote:
-      "Extremely comfortable rooms with top-notch amenities. The restaurant food quality and indoor parking made our stay completely stress-free.",
-    name: "Dr. Rajeshwar Sharma",
-    detail: "Room stay",
-  },
-  {
-    quote:
-      "We conducted our annual leadership conference here. The conference hall AV setup, internet speed, and catering were top tier.",
-    name: "Ananya Roy",
-    detail: "Corporate conference",
+    name: COMBINED_TESTIMONIAL.name,
+    detail: `${COMBINED_TESTIMONIAL.location} · ${COMBINED_TESTIMONIAL.badge}`,
+    quote: COMBINED_TESTIMONIAL.sceneNote,
+    image: COMBINED_TESTIMONIAL.photos[0].src,
+    location: COMBINED_TESTIMONIAL.location,
   },
 ];
 

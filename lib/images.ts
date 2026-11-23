@@ -90,6 +90,18 @@ export const IMAGES = {
     width: 500,
     height: 500,
   },
+  guestJohannes: {
+    src: "/testimonials/Bright Hotel Lobby Welcome Scene.png",
+    alt: "Johannes from Germany welcomed at Hotel Kanaar Corbett lobby",
+    width: 941,
+    height: 1672,
+  },
+  guestMadeleine: {
+    src: "/testimonials/Kamaar Corbett Lobby Group Portrait.png",
+    alt: "Madeleine from Germany visiting Hotel Kanaar Corbett lobby",
+    width: 941,
+    height: 1672,
+  },
 } as const satisfies Record<string, SiteImage>;
 
 export type ImageKey = keyof typeof IMAGES;
