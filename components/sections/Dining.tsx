@@ -4,16 +4,16 @@ import { ArrowRight, ArrowUpRight } from "@/components/ui/Icons";
 
 const diningNotes = [
   {
-    name: "Pahadi & multi-cuisine dining",
-    note: "All day",
+    name: "Authentic Kumaoni Specialities",
+    note: "Bhatt ki Churkani \u00b7 Gahat ki Dal \u00b7 Pithoragarh Rice",
   },
   {
-    name: "Fresh gourmet beverages",
-    note: "Bar & lounge",
+    name: "Fresh Mountain Ingredients",
+    note: "Village-grown produce \u00b7 Local herbs \u00b7 Traditional spices",
   },
   {
-    name: "Event catering & feasts",
-    note: "By arrangement",
+    name: "Served with Pahadi Hospitality",
+    note: "Where every meal carries the warmth of the mountains.",
   },
 ];
 
@@ -26,7 +26,7 @@ export function Dining() {
             <div className="dining__main" data-reveal="clip">
               <Plate
                 scene="dining"
-                caption="A traditional Pahadi thali"
+                caption="A traditional Kumaoni Thali"
                 image={IMAGES.pahadiThali}
                 imagePosition="50% 52%"
                 sizes="(max-width: 900px) 100vw, 45vw"
@@ -41,8 +41,8 @@ export function Dining() {
               />
             </div>
             <div className="dining__ingredient" data-reveal data-reveal-delay="0.2">
-              <span>From the Uttarakhand kitchen</span>
-              <p>Bhatt ki churkani, chainsoo &amp; bal mithai.</p>
+              <span>From the Heart of Kumaon</span>
+              <p>Bhatt ki Churkani&nbsp;&middot; Gahat ki Dal&nbsp;&middot; Pithoragarh Rice&nbsp;&middot; Pahadi Raita</p>
             </div>
           </div>
 
@@ -51,23 +51,30 @@ export function Dining() {
               <span>03</span>
               <span>Dining</span>
             </div>
+
+            {/* Floating label */}
+            <p className="dining__floating-label" data-reveal>
+              Authentic Pahadi Kitchen
+            </p>
+
             <h2 className="h2" data-reveal-lines>
               <span className="line-mask">
-                <span>A taste of</span>
-              </span>
-              <span className="line-mask">
-                <span>authentic</span>
+                <span>Pahad ka Swad,</span>
               </span>
               <span className="line-mask">
                 <span>
-                  <em>Pahadi cuisine</em>
+                  Dil se <em>Parosa.</em>
                 </span>
               </span>
             </h2>
+
             <p className="lead dining__lead" data-reveal>
-              Discover the authentic flavours of Uttarakhand through traditional
-              Pahadi dishes, local ingredients, age-old recipes, and the warmth of
-              mountain hospitality.
+              From the earthy richness of Gahat ki Dal to the delicate aroma of
+              Pithoragarh Rice, every dish is a tribute to the mountains we
+              proudly call home. Crafted with locally sourced ingredients,
+              age-old Kumaoni recipes, and the warmth of true Pahadi
+              hospitality, every meal offers an unforgettable taste of
+              Uttarakhand.
             </p>
 
             <ul className="dining__list" data-stagger>
@@ -82,7 +89,8 @@ export function Dining() {
 
             <div className="dining__hours" data-reveal>
               <span>
-                <strong>Breakfast</strong> · Lunch · Dinner
+                <strong>Breakfast</strong>
+                &nbsp;&middot;&nbsp;Lunch&nbsp;&middot;&nbsp;Dinner&nbsp;&middot;&nbsp;Authentic Kumaoni Thali
               </span>
               <span>Private dining on request</span>
             </div>

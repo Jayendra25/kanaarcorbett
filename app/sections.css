@@ -854,8 +854,8 @@
 }
 
 .dining__copy .h2 {
-  margin-top: 1.5rem;
-  max-width: 17ch;
+  margin-top: 1rem;
+  max-width: 20ch;
 }
 
 .dining__lead {
@@ -891,11 +891,42 @@
 
 .dining__list .note {
   font-size: 0.625rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  text-transform: none;
   color: var(--muted);
   text-align: right;
+  max-width: 24ch;
+  line-height: 1.55;
 }
+
+/* Floating label — Authentic Pahadi Kitchen */
+.dining__floating-label {
+  margin-top: 1.1rem;
+  margin-bottom: -0.4rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--sans);
+  font-size: 0.6rem;
+  font-weight: 400;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold-ink);
+  line-height: 1.4;
+}
+
+.dining__floating-label::before {
+  content: "";
+  display: block;
+  width: 24px;
+  height: 1px;
+  background: var(--gold);
+  flex: none;
+}
+
+/* --------------------------------------------------------------------------
+   Dining — end of block
+   -------------------------------------------------------------------------- */
 
 .dining__hours {
   margin-top: 1.8rem;
