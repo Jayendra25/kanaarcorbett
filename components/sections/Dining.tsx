@@ -22,37 +22,79 @@ export function Dining() {
     <section className="section dining" id="dining">
       <div className="shell">
         <div className="dining__grid">
-          <div className="dining__media">
-            <div className="dining__main" data-reveal="clip">
+
+          {/* ── 5-image editorial mosaic ───────────────────────── */}
+          <div className="dining__media dining__media--mosaic">
+
+            {/* Hero — full-height left column, arch top */}
+            <div className="dining__mosaic-hero" data-reveal="clip">
               <Plate
                 scene="dining"
-                caption="Gahat ki Dal — Earthy Kumaoni Horse Gram"
-                image={IMAGES.gahatKiDal}
+                caption="Kumaoni Feast — Hotel Kanaar Corbett"
+                image={IMAGES.kumaoniSpread}
                 imagePosition="50% 40%"
-                sizes="(max-width: 900px) 100vw, 45vw"
+                sizes="(max-width: 900px) 100vw, 25vw"
               />
+              {/* Floating label overlay */}
+              <div className="dining__mosaic-label" data-reveal data-reveal-delay="0.35">
+                <span>From the Heart of Kumaon</span>
+                <p>Bhatt ki Churkani&nbsp;&middot; Gahat ki Dal&nbsp;&middot; Pithoragarh Rice&nbsp;&middot; Pahadi Raita</p>
+              </div>
             </div>
-            <div className="dining__sub" data-reveal="fade" data-reveal-delay="0.3">
-              <Plate
-                scene="dining"
-                image={IMAGES.kumaoniRice}
-                imagePosition="50% 35%"
-                sizes="(max-width: 900px) 60vw, 24vw"
-              />
-            </div>
-            <div className="dining__ingredient" data-reveal data-reveal-delay="0.2">
-              <span>From the Heart of Kumaon</span>
-              <p>Bhatt ki Churkani&nbsp;&middot; Gahat ki Dal&nbsp;&middot; Pithoragarh Rice&nbsp;&middot; Pahadi Raita</p>
+
+            {/* 2 × 2 grid — right column */}
+            <div className="dining__mosaic-grid">
+
+              <div className="dining__mosaic-cell" data-reveal="clip" data-reveal-delay="0.08">
+                <Plate
+                  scene="dining"
+                  image={IMAGES.gahatKiDal}
+                  imagePosition="50% 45%"
+                  sizes="(max-width: 900px) 50vw, 12vw"
+                  alt="Gahat ki Dal — Kumaoni horse gram curry"
+                />
+              </div>
+
+              <div className="dining__mosaic-cell" data-reveal="clip" data-reveal-delay="0.14">
+                <Plate
+                  scene="dining"
+                  image={IMAGES.kumaoniThali}
+                  imagePosition="50% 50%"
+                  sizes="(max-width: 900px) 50vw, 12vw"
+                  alt="Authentic Kumaoni Thali"
+                />
+              </div>
+
+              <div className="dining__mosaic-cell" data-reveal="clip" data-reveal-delay="0.2">
+                <Plate
+                  scene="dining"
+                  image={IMAGES.kumaoniRice}
+                  imagePosition="50% 35%"
+                  sizes="(max-width: 900px) 50vw, 12vw"
+                  alt="Pithoragarh Chawal — steam cooked rice"
+                />
+              </div>
+
+              <div className="dining__mosaic-cell" data-reveal="clip" data-reveal-delay="0.26">
+                <Plate
+                  scene="dining"
+                  image={IMAGES.pahadiRaita}
+                  imagePosition="50% 50%"
+                  sizes="(max-width: 900px) 50vw, 12vw"
+                  alt="Pahadi Raita with mountain herbs"
+                />
+              </div>
+
             </div>
           </div>
 
+          {/* ── Copy column (unchanged) ────────────────────────── */}
           <div className="dining__copy">
             <div className="section-label">
               <span>03</span>
               <span>Dining</span>
             </div>
 
-            {/* Floating label */}
             <p className="dining__floating-label" data-reveal>
               Authentic Pahadi Kitchen
             </p>
@@ -106,6 +148,7 @@ export function Dining() {
               </a>
             </div>
           </div>
+
         </div>
       </div>
     </section>
