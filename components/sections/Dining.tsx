@@ -35,8 +35,8 @@ export function Dining() {
             <div className="dining__sub" data-reveal="fade" data-reveal-delay="0.3">
               <Plate
                 scene="dining"
-                image={IMAGES.pahadiRaita}
-                imagePosition="50% 50%"
+                image={IMAGES.kumaoniRice}
+                imagePosition="50% 35%"
                 sizes="(max-width: 900px) 60vw, 24vw"
               />
             </div>

@@ -74,7 +74,7 @@ export const IMAGES = {
   },
   kumaoniRice: {
     src: "/images/food/kumaoni-chawal-rice.jpg",
-    alt: "Pithoragarh steam-cooked Chawal (rice) served in a traditional silver chafing dish at Hotel Kanaar Corbett",
+    alt: "Pithoragarh Chawal — fluffy steam-cooked Kumaoni rice served in a traditional silver chafing dish at Hotel Kanaar Corbett",
     width: 768,
     height: 1024,
   },
@@ -87,8 +87,8 @@ export const IMAGES = {
   pahadiRaita: {
     src: "/images/food/pahadi-raita.jpg",
     alt: "Pahadi Raita — creamy yoghurt seasoned with mountain herbs and mustard seeds, served in a chafing dish",
-    width: 768,
-    height: 1024,
+    width: 1024,
+    height: 768,
   },
   celebrationStage: {
     src: "/images/banquet/celebration-stage.jpg",
