@@ -90,6 +90,18 @@ export const IMAGES = {
     width: 1024,
     height: 768,
   },
+  kumaoniThali: {
+    src: "/images/food/kumaoni-thali-round.jpg",
+    alt: "Authentic Kumaoni Thali — a traditional round plate featuring Bhatt ki Churkani, Gahat ki Dal, Pahadi Raita, seasonal greens and mandua roti",
+    width: 1080,
+    height: 1080,
+  },
+  kumaoniSpread: {
+    src: "/images/food/kumaoni-spread-tray.jpg",
+    alt: "A full Kumaoni culinary spread served on a wooden tray outdoors — mandua roti, Pahadi thali, local sweets, and fritters against a mountain greenery backdrop",
+    width: 1280,
+    height: 720,
+  },
   celebrationStage: {
     src: "/images/banquet/celebration-stage.jpg",
     alt: "A private celebration stage at Hotel Kanaar Corbett with a green sofa, floral garlands, and warm pink lighting",
