@@ -26,16 +26,16 @@ export function Dining() {
             <div className="dining__main" data-reveal="clip">
               <Plate
                 scene="dining"
-                caption="A traditional Kumaoni Thali"
-                image={IMAGES.pahadiThali}
-                imagePosition="50% 52%"
+                caption="Gahat ki Dal — Earthy Kumaoni Horse Gram"
+                image={IMAGES.gahatKiDal}
+                imagePosition="50% 40%"
                 sizes="(max-width: 900px) 100vw, 45vw"
               />
             </div>
             <div className="dining__sub" data-reveal="fade" data-reveal-delay="0.3">
               <Plate
                 scene="dining"
-                image={IMAGES.uttarakhandCuisine}
+                image={IMAGES.pahadiRaita}
                 imagePosition="50% 50%"
                 sizes="(max-width: 900px) 60vw, 24vw"
               />
