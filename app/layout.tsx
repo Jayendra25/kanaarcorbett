@@ -5,10 +5,12 @@ import { SmoothScroll } from "@/components/experience/SmoothScroll";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { ContactRail } from "@/components/layout/ContactRail";
+import { NewYearOffer } from "@/components/NewYearOffer";
 import { CONTACT } from "@/lib/content";
 import "./globals.css";
 import "./sections.css";
 import "./extras.css";
+import "./new-year-2027.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://kanaarcorbett.com"),
@@ -99,6 +101,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <IntroProvider>
           <SmoothScroll />
           <MotionDirector />
+          <NewYearOffer />
           <Header />
           <main id="main">{children}</main>
           <Footer />

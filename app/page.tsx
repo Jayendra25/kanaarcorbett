@@ -1,4 +1,5 @@
 import { ImmersiveHero } from "@/components/sections/ImmersiveHero";
+import { NewYearBanner } from "@/components/sections/NewYearBanner";
 import { Strip } from "@/components/sections/Strip";
 import { About } from "@/components/sections/About";
 import { Stays } from "@/components/sections/Stays";
@@ -15,6 +16,7 @@ export default function HomePage() {
   return (
     <>
       <ImmersiveHero />
+      <NewYearBanner />
       <Strip />
       <About />
       <Stays />

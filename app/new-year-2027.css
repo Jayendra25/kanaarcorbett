@@ -1,0 +1,858 @@
+/* ==========================================================================
+   New Year 2027 Offer — Global Bar, Modal, Sticky Mobile Bar, Desktop CTA,
+   Homepage Banner & Dedicated /new-year-2027 Page
+   Palette: Deep Navy (#0c1233 / #111942) + Gold (#e8b84a / #f6dc87)
+   ========================================================================== */
+
+/* Keep fixed .site-header clear of the top announcement bar */
+.site-header {
+  top: var(--ny-header-top, 0px);
+}
+
+/* --------------------------------------------------------------------------
+   a) Top Announcement Bar
+   -------------------------------------------------------------------------- */
+.ny-announcement {
+  position: relative;
+  z-index: 95;
+  width: 100%;
+  background: #0c1233;
+  color: #f6dc87;
+  border-bottom: 1px solid #e8b84a;
+  font-family: var(--sans);
+}
+
+.ny-announcement__link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 40px;
+  padding: 0.55rem 1rem;
+  text-align: center;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  color: #f6dc87;
+  transition: background-color 0.25s ease;
+}
+
+.ny-announcement__link:hover {
+  background: #131c4a;
+}
+
+.ny-announcement__link:focus-visible {
+  outline: 2px solid #f6dc87;
+  outline-offset: -3px;
+}
+
+.ny-announcement__text {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+.ny-announcement__cta {
+  color: #e8b84a;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   b) First-Visit Popup Modal
+   -------------------------------------------------------------------------- */
+.ny-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(6, 9, 26, 0.8);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.ny-modal {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  background: #0c1233;
+  border: 1px solid rgba(232, 184, 74, 0.55);
+  border-radius: 14px;
+  padding: 1rem;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.ny-modal__close {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(12, 18, 51, 0.9);
+  border: 1px solid rgba(246, 220, 135, 0.5);
+  color: #f6dc87;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.ny-modal__close:hover {
+  background: #e8b84a;
+  color: #0c1233;
+  transform: scale(1.06);
+}
+
+.ny-modal__close:focus-visible {
+  outline: 2px solid #f6dc87;
+  outline-offset: 2px;
+}
+
+.ny-modal__close svg {
+  width: 18px;
+  height: 18px;
+}
+
+.ny-modal__poster-link {
+  display: flex;
+  justify-content: center;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #070b22;
+}
+
+.ny-modal__poster {
+  width: 100%;
+  height: auto;
+  max-height: 68vh;
+  object-fit: contain;
+}
+
+.ny-modal__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+}
+
+.ny-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 46px;
+  padding: 0.7rem 1rem;
+  border-radius: 8px;
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-align: center;
+  transition: transform 0.2s ease, filter 0.2s ease, background-color 0.2s ease;
+}
+
+.ny-btn svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+}
+
+.ny-btn:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.ny-btn:focus-visible {
+  outline: 2px solid #f6dc87;
+  outline-offset: 2px;
+}
+
+.ny-btn--call {
+  background: linear-gradient(135deg, #e8b84a, #f6dc87);
+  color: #0c1233;
+}
+
+.ny-btn--whatsapp {
+  background: #16a34a;
+  color: #ffffff;
+}
+
+.ny-btn--outline {
+  background: transparent;
+  color: #f6dc87;
+  border: 1px solid rgba(232, 184, 74, 0.55);
+}
+
+.ny-btn--outline:hover {
+  background: rgba(232, 184, 74, 0.14);
+}
+
+/* --------------------------------------------------------------------------
+   c) Sticky Mobile Bottom Bar (< 768px)
+   -------------------------------------------------------------------------- */
+.ny-mobile-bar {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  body.ny-offer-active {
+    padding-bottom: calc(64px + env(safe-area-inset-bottom));
+  }
+
+  body.ny-offer-active .contact-rail {
+    bottom: calc(74px + env(safe-area-inset-bottom));
+  }
+
+  .ny-mobile-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 88;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    padding: 0.5rem 0.65rem calc(0.5rem + env(safe-area-inset-bottom));
+    background: #0c1233;
+    border-top: 1px solid #e8b84a;
+    box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.28);
+  }
+
+  .ny-mobile-bar__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-height: 44px;
+    border-radius: 6px;
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+  }
+
+  .ny-mobile-bar__btn svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .ny-mobile-bar__btn--call {
+    background: linear-gradient(135deg, #e8b84a, #f6dc87);
+    color: #0c1233;
+  }
+
+  .ny-mobile-bar__btn--whatsapp {
+    background: #16a34a;
+    color: #ffffff;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   d) Floating Desktop WhatsApp Button (>= 768px)
+   -------------------------------------------------------------------------- */
+.ny-desktop-wa {
+  display: none;
+}
+
+@keyframes nyPulse {
+  0%, 100% {
+    box-shadow: 0 8px 24px rgba(22, 163, 74, 0.35), 0 0 0 0 rgba(22, 163, 74, 0.45);
+  }
+  50% {
+    box-shadow: 0 10px 28px rgba(22, 163, 74, 0.45), 0 0 0 8px rgba(22, 163, 74, 0);
+  }
+}
+
+@media (min-width: 768px) {
+  .ny-desktop-wa {
+    position: fixed;
+    right: calc(clamp(0.9rem, 2vw, 1.6rem) + 60px);
+    bottom: max(clamp(0.9rem, 2vw, 1.6rem), env(safe-area-inset-bottom));
+    z-index: 81;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-height: 46px;
+    padding: 0.65rem 1.15rem;
+    border-radius: 999px;
+    background: #16a34a;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    animation: nyPulse 2.8s ease-in-out infinite;
+    transition: transform 0.25s ease, background-color 0.25s ease;
+  }
+
+  .ny-desktop-wa:hover {
+    background: #15803d;
+    transform: translateY(-2px);
+  }
+
+  .ny-desktop-wa:focus-visible {
+    outline: 2px solid #0c1233;
+    outline-offset: 3px;
+  }
+
+  .ny-desktop-wa svg {
+    width: 19px;
+    height: 19px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ny-desktop-wa {
+    animation: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4) Homepage Compact Banner
+   -------------------------------------------------------------------------- */
+.ny-home-banner {
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+  background: var(--warm-white);
+}
+
+.ny-home-banner__card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  background: #0c1233;
+  border: 1px solid rgba(232, 184, 74, 0.45);
+  border-radius: 14px;
+  color: #f6dc87;
+  box-shadow: 0 14px 40px rgba(12, 18, 51, 0.14);
+}
+
+.ny-home-banner__thumb {
+  display: block;
+  width: clamp(92px, 14vw, 136px);
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(232, 184, 74, 0.45);
+  flex: none;
+}
+
+.ny-home-banner__thumb img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.ny-home-banner__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.7rem;
+}
+
+.ny-home-banner__kicker {
+  font-family: var(--sans);
+  font-size: 0.6875rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #e8b84a;
+}
+
+.ny-home-banner__title {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.35rem, 2.4vw, 2rem);
+  line-height: 1.2;
+  color: #ffffff;
+}
+
+.ny-home-banner__tagline {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: rgba(246, 220, 135, 0.85);
+}
+
+.ny-home-banner__cta {
+  margin-top: 0.35rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  padding: 0.7rem 1.35rem;
+  border-radius: 4px;
+  background: linear-gradient(135deg, #e8b84a, #f6dc87);
+  color: #0c1233;
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.ny-home-banner__cta:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+.ny-home-banner__cta:focus-visible {
+  outline: 2px solid #f6dc87;
+  outline-offset: 3px;
+}
+
+@media (max-width: 560px) {
+  .ny-home-banner__card {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .ny-home-banner__thumb {
+    margin-inline: auto;
+    width: 140px;
+  }
+
+  .ny-home-banner__body {
+    align-items: center;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3) Dedicated Page: /new-year-2027
+   -------------------------------------------------------------------------- */
+.ny-page {
+  background: #0c1233;
+  color: #f8f5ec;
+  padding-top: calc(var(--header-h) + clamp(2rem, 5vw, 4rem));
+  padding-bottom: clamp(4rem, 8vw, 7rem);
+  min-height: 100svh;
+}
+
+.ny-page__inner {
+  width: 100%;
+  max-width: 960px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2.5rem, 5vw, 4rem);
+}
+
+.ny-page__hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.5rem;
+}
+
+.ny-page__eyebrow {
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #e8b84a;
+}
+
+.ny-page__title {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(2rem, 4.5vw, 3.4rem);
+  line-height: 1.1;
+  color: #ffffff;
+}
+
+.ny-page__title em {
+  font-style: italic;
+  color: #f6dc87;
+}
+
+.ny-page__tagline {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  color: rgba(246, 220, 135, 0.88);
+}
+
+.ny-page__poster-btn {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  margin-inline: auto;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(232, 184, 74, 0.55);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  cursor: zoom-in;
+  transition: transform 0.3s ease;
+}
+
+.ny-page__poster-btn:hover {
+  transform: scale(1.01);
+}
+
+.ny-page__poster-btn:focus-visible {
+  outline: 2px solid #f6dc87;
+  outline-offset: 4px;
+}
+
+.ny-page__poster-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.ny-page__poster-hint {
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  color: rgba(246, 220, 135, 0.72);
+  margin-top: -0.75rem;
+}
+
+/* Action button row */
+.ny-page__cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.ny-page__cta-row .ny-btn {
+  padding-inline: 1.25rem;
+}
+
+/* Countdown */
+.ny-countdown {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(232, 184, 74, 0.35);
+  border-radius: 14px;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  text-align: center;
+}
+
+.ny-countdown__label {
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #e8b84a;
+  margin-bottom: 1rem;
+}
+
+.ny-countdown__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+  max-width: 520px;
+  margin-inline: auto;
+}
+
+.ny-countdown__cell {
+  background: #080d26;
+  border: 1px solid rgba(232, 184, 74, 0.28);
+  border-radius: 10px;
+  padding: 0.85rem 0.4rem;
+}
+
+.ny-countdown__val {
+  display: block;
+  font-family: var(--serif);
+  font-size: clamp(1.6rem, 3.5vw, 2.35rem);
+  line-height: 1;
+  color: #f6dc87;
+}
+
+.ny-countdown__unit {
+  display: block;
+  margin-top: 0.35rem;
+  font-family: var(--sans);
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(248, 245, 236, 0.7);
+}
+
+/* Section heading inside NY page */
+.ny-sec-head {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.ny-sec-head h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
+  color: #ffffff;
+}
+
+.ny-sec-head p {
+  margin-top: 0.45rem;
+  font-size: 0.92rem;
+  color: rgba(248, 245, 236, 0.74);
+}
+
+/* Three Day Cards */
+.ny-days {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.ny-day-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(232, 184, 74, 0.28);
+  border-radius: 14px;
+  padding: 1.5rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.ny-day-card--highlight {
+  background: linear-gradient(160deg, rgba(232, 184, 74, 0.16), rgba(12, 18, 51, 0.9));
+  border: 1.5px solid #e8b84a;
+  box-shadow: 0 12px 36px rgba(232, 184, 74, 0.16);
+}
+
+.ny-day-card__badge {
+  align-self: flex-start;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: #e8b84a;
+  color: #0c1233;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.ny-day-card__date {
+  font-family: var(--serif);
+  font-size: 1.45rem;
+  color: #f6dc87;
+}
+
+.ny-day-card__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-size: 0.9rem;
+  color: rgba(248, 245, 236, 0.88);
+  line-height: 1.55;
+}
+
+.ny-day-card__list li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.ny-day-card__list li::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  background: #e8b84a;
+  transform: rotate(45deg);
+  flex: none;
+}
+
+@media (max-width: 767px) {
+  .ny-days {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* What's included grid */
+.ny-included {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.85rem;
+}
+
+.ny-included__item {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(232, 184, 74, 0.26);
+  border-radius: 12px;
+  padding: 1.15rem 1rem;
+  text-align: center;
+}
+
+.ny-included__title {
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  color: #f6dc87;
+}
+
+.ny-included__sub {
+  margin-top: 0.25rem;
+  font-size: 0.78rem;
+  color: rgba(248, 245, 236, 0.72);
+}
+
+@media (max-width: 640px) {
+  .ny-included {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Urgency Band */
+.ny-urgency {
+  background: linear-gradient(135deg, #8b1e24, #b91c1c);
+  border: 1.5px solid #e8b84a;
+  border-radius: 14px;
+  padding: 1.5rem 1.25rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.ny-urgency__text {
+  font-family: var(--serif);
+  font-size: clamp(1.25rem, 2.5vw, 1.7rem);
+  color: #ffffff;
+}
+
+.ny-urgency__text strong {
+  color: #f6dc87;
+}
+
+/* Enquiry Form */
+.ny-form-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(232, 184, 74, 0.35);
+  border-radius: 14px;
+  padding: clamp(1.4rem, 3.5vw, 2.25rem);
+}
+
+.ny-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.ny-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.ny-field label {
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f6dc87;
+}
+
+.ny-field input,
+.ny-field select {
+  min-height: 44px;
+  padding: 0.65rem 0.85rem;
+  border-radius: 8px;
+  border: 1px solid rgba(232, 184, 74, 0.35);
+  background: #080d26;
+  color: #ffffff;
+  font-size: 0.95rem;
+}
+
+.ny-field input:focus-visible,
+.ny-field select:focus-visible {
+  outline: 2px solid #f6dc87;
+  outline-offset: 2px;
+}
+
+.ny-form__error {
+  grid-column: 1 / -1;
+  font-size: 0.85rem;
+  color: #fca5a5;
+}
+
+.ny-form__submit {
+  grid-column: 1 / -1;
+  margin-top: 0.25rem;
+}
+
+@media (max-width: 600px) {
+  .ny-form {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* FAQ */
+.ny-faq {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.ny-faq__item {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(232, 184, 74, 0.24);
+  border-radius: 10px;
+  padding: 1.1rem 1.25rem;
+}
+
+.ny-faq__item h3 {
+  font-family: var(--serif);
+  font-size: 1.08rem;
+  font-weight: 400;
+  color: #f6dc87;
+}
+
+.ny-faq__item p {
+  margin-top: 0.45rem;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: rgba(248, 245, 236, 0.82);
+}
+
+/* Poster Lightbox on /new-year-2027 */
+.ny-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 210;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(6, 9, 26, 0.92);
+}
+
+.ny-lightbox__img {
+  max-width: min(92vw, 720px);
+  max-height: 90vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 10px;
+  border: 1px solid rgba(232, 184, 74, 0.5);
+}
+
+.ny-lightbox__close {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #0c1233;
+  border: 1px solid #e8b84a;
+  color: #f6dc87;
+}
+
+.ny-lightbox__close svg {
+  width: 20px;
+  height: 20px;
+}
