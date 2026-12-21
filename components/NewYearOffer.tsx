@@ -237,7 +237,7 @@ export function NewYearOffer() {
 
             <div className="ny-modal__actions">
               <a
-                href={`tel:${NEW_YEAR_OFFER.phoneTel}`}
+                href={`tel:${NEW_YEAR_OFFER.phone2Tel}`}
                 className="ny-btn ny-btn--call"
               >
                 <Phone />

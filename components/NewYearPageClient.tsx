@@ -93,7 +93,7 @@ export function NewYearPageClient() {
               Thank you for your interest. Please call us for current stay packages.
             </p>
             <div className="ny-page__cta-row">
-              <a href={`tel:${NEW_YEAR_OFFER.phoneTel}`} className="ny-btn ny-btn--call">
+              <a href={`tel:${NEW_YEAR_OFFER.phone2Tel}`} className="ny-btn ny-btn--call">
                 <Phone />
                 <span>Call {NEW_YEAR_OFFER.phoneDisplay}</span>
               </a>
